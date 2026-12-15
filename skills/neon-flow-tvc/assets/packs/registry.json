@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "default_pack": "pack_01_8act_fastcut",
+  "packs": [
+    {
+      "id": "pack_01_8act_fastcut",
+      "name": "八幕 22 秒快剪商业片",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 50,
+      "duration_sec": 22.68,
+      "flow_shots_count": 5,
+      "best_for": [
+        "茶饮与咖啡双 SKU 上新",
+        "甜品与烘焙单品/双品卖点轰炸",
+        "美妆双支套装或轻消费品快节奏种草"
+      ],
+      "spec_path": "pack_01_8act_fastcut/pack_spec.md",
+      "schema_path": "pack_01_8act_fastcut/template_config.schema.json"
+    }
+  ]
+}

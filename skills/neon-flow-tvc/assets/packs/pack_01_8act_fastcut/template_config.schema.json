@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pack_01_8act_fastcut Brand-Neutral Project Config",
+  "type": "object",
+  "required": [
+    "pack_id",
+    "brand_name",
+    "category",
+    "skus",
+    "palette",
+    "typography",
+    "assets",
+    "flow_clips",
+    "scenes",
+    "audio"
+  ],
+  "properties": {
+    "pack_id": {
+      "const": "pack_01_8act_fastcut"
+    },
+    "brand_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "enum": ["beverage", "solid_dessert_bakery", "cosmetics", "consumer_tech", "lifestyle_gear"]
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "width": { "type": "integer", "default": 1080 },
+        "height": { "type": "integer", "default": 1920 },
+        "fps": { "type": "integer", "default": 50 },
+        "render_host": { "type": "string", "enum": ["local", "remote_gpu"], "default": "local", "description": "local 或环境已配置的远程 GPU 渲染节点" }
+      }
+    },
+    "skus": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["name", "physical_form", "verified_ingredients_or_materials", "hero_cutout_png"],
+        "properties": {
+          "name": { "type": "string" },
+          "badge": { "type": "string", "default": "NEW" },
+          "physical_form": { "type": "string" },
+          "verified_ingredients_or_materials": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "hero_cutout_png": { "type": "string" }
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": ["background_hex", "surface_hex", "primary_text_hex", "accent_hex", "source_note"],
+      "properties": {
+        "background_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "surface_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "primary_text_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accent_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "source_note": { "type": "string", "description": "官网海报或一手 VI 色盘出处说明" }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["headline_font", "subhead_font"],
+      "properties": {
+        "headline_font": { "type": "string" },
+        "subhead_font": { "type": "string" },
+        "specimen_approved": { "type": "boolean" }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": ["overhead_90deg_bg", "ingredient_cutouts"],
+      "properties": {
+        "overhead_90deg_bg": { "type": "string" },
+        "ingredient_cutouts": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "flow_clips": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["slot", "aspect_ratio", "mode", "risk_batch", "texture_tier", "prompt_en", "video_path", "trim_start_sec", "trim_end_sec", "foley_clean"],
+        "properties": {
+          "slot": { "type": "string", "enum": ["S3", "S4", "S5", "S6A_TOP", "S6B_TOP"] },
+          "aspect_ratio": { "type": "string", "enum": ["9:16", "16:9"] },
+          "mode": { "type": "string", "enum": ["T2V", "I2V"] },
+          "risk_batch": { "type": "string", "enum": ["x1", "x3"] },
+          "texture_tier": { "type": "string", "enum": ["thin_liquid", "thick_sauce", "solid_curd", "whipped_cream", "dry_solid", "non_food_macro"] },
+          "first_frame_png": { "type": "string" },
+          "prompt_en": { "type": "string" },
+          "video_path": { "type": "string" },
+          "trim_start_sec": { "type": "number", "minimum": 0 },
+          "trim_end_sec": { "type": "number", "exclusiveMinimum": 0 },
+          "foley_clean": { "type": "boolean" }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "start_sec", "end_sec", "headline", "subhead"],
+        "properties": {
+          "id": { "type": "string" },
+          "start_sec": { "type": "number" },
+          "end_sec": { "type": "number" },
+          "headline": { "type": "string" },
+          "subhead": { "type": "string" },
+          "text_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "bg_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["bgm_path", "bgm_20s_approved"],
+      "properties": {
+        "bgm_path": { "type": "string" },
+        "bgm_20s_approved": { "type": "boolean" },
+        "target_lufs": { "type": "number", "default": -14.5 },
+        "foley_duck_db": { "type": "number", "default": -4.5 }
+      }
+    }
+  }
+}

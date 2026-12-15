@@ -1,0 +1,4 @@
+interface:
+  display_name: "neon-flow-tvc（商业 TVC 工作流）"
+  short_description: "Gemini 4 Neon + Google Flow 商业产品 TVC 全流程制作、三道盲审与可插拔剪辑包"
+  default_prompt: "用 $neon-flow-tvc 按三层混合管线与三道盲审闸门制作商业产品 TVC，或拆解参考片扩充新剪辑包。"
